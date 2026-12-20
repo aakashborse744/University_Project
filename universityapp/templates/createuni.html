@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Page</title>
+    <style>
+        .msg{animation: hide 0s 3s forwards;}
+        @keyframes hide { to {visibility: hidden;}
+            
+        }
+    </style>
+</head>
+<body>
+    <center>
+        {% if msg %}
+    <h2 class="msg" style="color: blue;">{{msg}}</h2>
+        {%endif%}
+    <form action="{%url 'CreatePage'%}">
+        UID : <input type="number" placeholder="Enter university ID" name="uid" required><br><br>
+        Uname :  <input type="text" placeholder="Enter university name" name="uname" required><br><br>
+        Foundation_year :  <input type="number" placeholder="Enter university ID" name="foundyear" required><br><br>
+        Email :   <input type="email" placeholder="Enter university email" name="email" required><br><br>
+        City :  <select name="city">
+            <option value="">Select City Name</option>
+            <option value="Dhule">Dhule</option>
+            <option value="Pune">Pune</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Nashik">Nashik</option>
+            <option value="Jalgaon">Jalgaon</option>
+        </select><br><br>
+        Mobile :  <input type="tel" placeholder="Enter university mobile" name="mobile" required><br><br>
+        State : <select name="state">
+            <option value="" disabled selected>Select Country Name</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Gujarat">Gujarat</option>
+            <option value="Madhya Pradesh">Madhya Pradesh</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Rajasthan">Rajasthan</option>
+        </select> <br><br>
+        
+        Website :  <input type="text" placeholder="Enter university website" name="web" required><br><br>
+        Address :  <input type="text" placeholder="Enter university address" name="address" required><br><br>
+        <button type="submit" style="background-color: blue; color: red;">Submit</button>
+        <button type="submit" formnovalidate formaction="{%url 'ShowUniversity'%}" style="background-color: red; color: black;"> All Data</button>
+    </form>
+    </center>
+</body>
+</html>

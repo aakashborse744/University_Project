@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show University</title>
+    <style>
+         table {
+    width: 60%;
+    border-collapse: collapse;
+    background-color: beige;
+    margin-top: 5%;
+}
+
+th, td {
+    border: 2px solid black;
+    padding: 8px;
+    text-align: left;
+}
+
+    </style>
+</head>
+<body>
+
+<center>
+    <form action="{%url 'GetShowUniversity'%}">
+
+        <input type="text" placeholder="Enter university ID" name="uid" required>
+        <button type="search" formaction="{%url 'SearchPage'%}" style="background-color: blue; color: black;">Search</button>
+        <button type="submit" formnovalidate formaction="{%url 'ShowUniversity'%}" style="background-color: red; color: black;">Back Show All</button>
+        
+
+    </form>
+    
+
+    <table>
+        <tr>
+            <th>University ID</th>
+            <th>University Name</th>
+            <th>Foundation</th>
+            <th>Email</th>
+            <th>City</th>
+            <th>Mobile</th>
+            <th>State</th>
+            <th>Website</th>
+            <th>Address</th>
+            <th>Created At</th>
+            <th>Updated At</th>
+        </tr>
+
+        {% for udb in unidb%}
+        <tr>
+            <td>{{udb.uid}}</td>
+            <td>{{udb.uname}}</td>
+            <td>{{udb.foundation_year}}</td>
+            <td>{{udb.email}}</td>
+            <td>{{udb.city}}</td>
+            <td>{{udb.mobile}}</td>
+            <td>{{udb.state}}</td>
+            <td>{{udb.website}}</td>
+            <td>{{udb.address}}</td>
+            <td>{{udb.created_at}}</td>
+            <td>{{udb.updated_at}}</td>
+        </tr>
+        {%endfor%}
+    </table>
+    </center>
+</body>
+</html>
